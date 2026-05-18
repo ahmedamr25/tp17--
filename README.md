@@ -1,68 +1,5 @@
 
 
-## 1. Objective
-
-The goal is to bypass the application’s protections and extract the hidden flag from the APK.
-
-Typical protections include:
-
-* Root detection
-* Frida detection
-* Debugger detection
-* Native (C/C++) verification logic
-* Obfuscation and string encryption
-
----
-
-# 2. Requirements
-
-## Required Tools
-
-* Android Emulator (x86 / x86_64 / ARM64)
-* ADB (Android Debug Bridge)
-* Frida + matching `frida-server`
-* JADX or APKTool
-* Optional:
-
-  * Ghidra
-  * IDA Pro
-
----
-
-# 3. Static Analysis
-
-## Decompile the APK
-
-Use JADX or APKTool to inspect the application structure.
-
-Focus on:
-
-* `MainActivity`
-* Validation / Check classes
-* Native library loaders
-* JNI bridge methods
-
-Example:
-
-```java
-public native boolean verify(String input);
-```
-
----
-
-## Detect Native Library Usage
-
-Search for:
-
-```java
-System.loadLibrary("native-lib");
-```
-
-This indicates that important verification logic is implemented inside a native `.so` library.
-
----
-
-# 4. Runtime Setup
 
 ## Start Frida Server
 
@@ -86,7 +23,7 @@ adb shell /data/local/tmp/frida-server &
 
 ---
 
-## Verify Frida Connection
+ Verify Frida Connection
 
 ```bash
 frida-ps -U
@@ -96,7 +33,7 @@ If the target app appears in the process list, instrumentation is working.
 
 ---
 
-# 5. Bypass Application Protections
+Bypass Application Protections
 
 Common protections include:
 
@@ -116,7 +53,7 @@ Typical strategy:
 
 ---
 
-# 6. Hook Java Validation Logic
+Hook Java Validation Logic
 
 Search for methods such as:
 
@@ -144,7 +81,7 @@ Possible outcomes:
 
 ---
 
-# 7. Native Analysis
+ Native Analysis
 
 Extract the native library:
 
@@ -168,7 +105,7 @@ Focus on:
 
 ---
 
-# 8. Native Hooking (If Required)
+ Native Hooking (If Required)
 
 If Java-layer hooks are insufficient:
 
@@ -190,7 +127,7 @@ Goal:
 ---
 <img width="1919" height="851" alt="Screenshot 2026-04-26 174014" src="https://github.com/user-attachments/assets/371b1686-a090-43ed-875a-ebd20218eabd" />
 
-# 9. Extract the Flag
+ Extract the Flag
 
 After protections are bypassed:
 <img width="1919" height="1029" alt="Screenshot 2026-04-22 144941" src="https://github.com/user-attachments/assets/de4b7ca2-f102-429d-b5cd-2da4b7790d30" />
@@ -209,31 +146,9 @@ The flag may appear in:
 * Native memory
 <img width="1474" height="121" alt="Screenshot 2026-05-09 182526" src="https://github.com/user-attachments/assets/c5b7317d-342b-43ea-8274-0967645176b5" />
 
-Typical format:
 
-```text
-MSTG{...}
-```
 
----
 
-# 10. Complete Attack Flow
-
-```text
-1. Decompile APK
-2. Identify validation logic
-3. Detect native library usage
-4. Start Frida instrumentation
-5. Bypass anti-debug and anti-Frida checks
-6. Hook validation functions
-7. Force successful verification
-8. Extract the flag
-```
-
----
-<img width="471" height="909" alt="Screenshot 2026-05-09 175138" src="https://github.com/user-attachments/assets/50a802eb-d10d-4ba2-a115-d90985c8341c" />
-
-# Notes
 
 * UnCrackable Level 3 is designed for mobile application security training.
 * Dynamic instrumentation and native analysis are commonly used in mobile reverse engineering exercises.
